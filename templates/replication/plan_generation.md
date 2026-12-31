@@ -48,7 +48,7 @@ You MUST read the PDF directly from this local path:
 {% endif %}
 ## Paper Claims Summary
 
-The following claims were extracted from the paper and will be verified against your run's output. Each plan step should produce evidence relevant to one or more claims; use the claim IDs (e.g. `C1`, `C2`) in the `verifies` field of each step. The **To verify** notes say what the verifier will read and look for — use them to design steps that produce that evidence, but never copy any reported result values they may mention into the plan.
+The following claims were extracted from the paper and will be verified against your run's output. Each plan step should produce evidence relevant to one or more claims; use the claim IDs (e.g. `C1`, `C2`) in the `verifies` field of each step.
 
 {% for claim in claims.claims %}
 - **{{ claim.id }}** ({{ claim.tier }} / {{ claim.type }}): {{ claim.description }}
@@ -145,7 +145,7 @@ Focus on the **claims listed above**. Do not attempt to reproduce setup-only ass
 - Every result-producing step MUST have at least one claim ID in `verifies`. Setup-only steps may have an empty `verifies` list.
 - **Validate each `verifies` entry.** For every claim ID you list in a step's `verifies`, re-read that claim's `verification` field. The step's `command_hint` must actually run a workflow that produces the specific evidence the verification field asks the verifier to inspect — not merely touch the same file or codepath. If a step doesn't exercise the claim's specific behavior, either modify `command_hint` to do so, or drop the claim ID from `verifies`. Example of the failure to catch: a claim asks for a comparison between two specific configurations of a procedure (e.g. one parameter fixed vs. that same parameter varied), the step description says only "run the analysis script," and the script hardcodes the fixed-parameter path so it never actually exercises the varied case. The step touches the relevant code area but never runs the second configuration, so the cross-reference is wrong — either modify the step to run both configurations, or drop that claim ID from `verifies`.
 - Step outputs (files the commands produce) belong under the working copy at `{{ codebase_dir }}/`. Do not direct outputs into other pipeline directories (e.g. `{{ output_dir }}/analyze/`).
-- NEVER include the paper's reported numerical result values in `expected_outcome` — including values quoted in a claim's `description` or `verification`.
+- NEVER include the paper's reported numerical result values in `expected_outcome`.
 
 ## Output
 
