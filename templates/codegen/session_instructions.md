@@ -92,7 +92,7 @@ your decisions so they are inspectable and machine-readable. Schema:
 
 The `ambiguities` field is the place to flag every point where the paper
 underspecifies methodology and you had to make a judgment call. List the
-question and the assumption you took. Downstream phases use this to
+question and the assumption you took. A human auditor can use this record to
 distinguish "paper-underspecified" from "agent-misimplemented" outcomes.
 
 ### 3. Implement
