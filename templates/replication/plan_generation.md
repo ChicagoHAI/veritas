@@ -52,6 +52,9 @@ The following claims were extracted from the paper and will be verified against 
 
 {% for claim in claims.claims %}
 - **{{ claim.id }}** ({{ claim.tier }} / {{ claim.type }}): {{ claim.description }}
+{% if claim.verification %}
+  - *To verify*: {{ claim.verification }}
+{% endif %}
 {% endfor %}
 
 ## Your Task
